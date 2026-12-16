@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">My Time</string>
+    <string name="title_activity_main">My Time</string>
+    <string name="widget_timer">Timer</string>
+    <string name="widget_timer_desc">Start and stop your activities</string>
+    <string name="widget_tasks">Today’s tasks</string>
+    <string name="widget_tasks_desc">Tick off what’s left for today</string>
+    <string name="widget_streak">Streaks</string>
+    <string name="widget_streak_desc">How many days in a row</string>
+    <string name="widget_prev">Previous activity</string>
+    <string name="widget_next">Next activity</string>
+</resources>

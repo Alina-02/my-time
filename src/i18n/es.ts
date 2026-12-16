@@ -104,6 +104,13 @@ export const es = {
     importInvalid: 'El archivo no es una copia válida.',
   },
 
+  // Widgets de Android ({h}, {m}: horas y minutos; {mm}: minutos con dos cifras)
+  widget: {
+    start: 'Empezar', stop: 'Parar', today: 'Hoy', running: 'En marcha',
+    tasksTitle: 'Tareas de hoy', streaksTitle: 'Rachas', tasksRow: 'Tareas', todayLeft: 'falta hoy',
+    durM: '{m} min', durH: '{h} h', durHM: '{h} h {mm} min',
+  },
+
   saveError: 'No se han podido guardar los datos en este dispositivo.',
 };
 

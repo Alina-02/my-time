@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">나의 시간</string>
+    <string name="title_activity_main">나의 시간</string>
+    <string name="widget_timer">타이머</string>
+    <string name="widget_timer_desc">활동을 시작하고 멈춰요</string>
+    <string name="widget_tasks">오늘의 할 일</string>
+    <string name="widget_tasks_desc">오늘 남은 할 일을 체크해요</string>
+    <string name="widget_streak">연속 기록</string>
+    <string name="widget_streak_desc">며칠 연속으로 했는지 봐요</string>
+    <string name="widget_prev">이전 활동</string>
+    <string name="widget_next">다음 활동</string>
+</resources>

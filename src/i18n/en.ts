@@ -101,5 +101,11 @@ export const en: Messages = {
     importInvalid: 'That file isn’t a valid backup.',
   },
 
+  widget: {
+    start: 'Start', stop: 'Stop', today: 'Today', running: 'Running',
+    tasksTitle: 'Today’s tasks', streaksTitle: 'Streaks', tasksRow: 'Tasks', todayLeft: 'due today',
+    durM: '{m} min', durH: '{h} h', durHM: '{h} h {mm} min',
+  },
+
   saveError: 'Your data couldn’t be saved on this device.',
 };

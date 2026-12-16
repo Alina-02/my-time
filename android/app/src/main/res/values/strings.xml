@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mis tiempos</string>
+    <string name="title_activity_main">Mis tiempos</string>
+    <string name="package_name">com.amontoliu.mistiempos</string>
+    <string name="custom_url_scheme">com.amontoliu.mistiempos</string>
+
+    <!-- Widgets (en el selector de widgets del móvil) -->
+    <string name="widget_timer">Reloj</string>
+    <string name="widget_timer_desc">Empieza y para tus actividades</string>
+    <string name="widget_tasks">Tareas de hoy</string>
+    <string name="widget_tasks_desc">Marca las tareas que te faltan hoy</string>
+    <string name="widget_streak">Rachas</string>
+    <string name="widget_streak_desc">Los días seguidos que llevas</string>
+    <string name="widget_prev">Actividad anterior</string>
+    <string name="widget_next">Actividad siguiente</string>
+</resources>

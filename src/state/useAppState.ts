@@ -3,7 +3,8 @@ import type { ActivityId } from '../data/activities';
 import type { TaskId } from '../data/tasks';
 import { useI18n } from '../i18n';
 import { dateKey } from '../lib/dates';
-import { loadState, saveState, type AppState, type Session } from './storage';
+import { isNative, Widgets } from '../native/widgets';
+import { loadState, parseState, saveState, type AppState, type Session } from './storage';
 
 const sameSession = (a: Session, b: Session) => a.a === b.a && a.s === b.s && a.e === b.e;
 
@@ -13,20 +14,42 @@ export function useAppState() {
   const [state, setState] = useState<AppState>(loadState);
   const loaded = useRef(state);
 
-  // Guardar cada cambio (salvo el estado recién cargado)
+  // Guardar cada cambio (salvo el estado recién cargado). En Android, también para los widgets.
   useEffect(() => {
-    if (state !== loaded.current) saveState(state, t.saveError);
+    if (state === loaded.current) return;
+    saveState(state, t.saveError);
+    if (isNative) Widgets.setState({ state: JSON.stringify(state) });
   }, [state]);  // el mensaje solo hace falta si falla; no hay que volver a guardar al cambiar de idioma
 
-  // Al volver a la app, recargar (por si se cambió desde otra pestaña)
+  // Al volver a la app, recargar: en el navegador por si se cambió desde otra pestaña;
+  // en Android, desde el almacenamiento nativo, por si se usó un widget
   useEffect(() => {
-    const onVisible = () => {
-      if (document.visibilityState !== 'visible') return;
-      loaded.current = loadState();
-      setState(loaded.current);
+    const show = (next: AppState) => {
+      loaded.current = next;
+      setState(next);
     };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    if (!isNative) {
+      const onVisible = () => {
+        if (document.visibilityState === 'visible') show(loadState());
+      };
+      document.addEventListener('visibilitychange', onVisible);
+      return () => document.removeEventListener('visibilitychange', onVisible);
+    }
+
+    const sync = async () => {
+      const { state: json } = await Widgets.getState();
+      const next = json ? parseState(JSON.parse(json)) : null;
+      if (!next) {
+        // Primera vez: los widgets aún no tienen datos, se los damos
+        Widgets.setState({ state: JSON.stringify(loaded.current) });
+        return;
+      }
+      saveState(next, t.saveError);
+      show(next);
+    };
+    sync();
+    const listener = Widgets.addListener('resume', sync);
+    return () => { listener.then(l => l.remove()); };
   }, []);
 
   const update = useCallback((fn: (s: AppState) => AppState) => setState(fn), []);

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from './i18n';
+import { isNative, widgetConfig, Widgets } from './native/widgets';
 import { applySeason, seasonOf } from './lib/season';
 import { useAppState } from './state/useAppState';
 import type { Session } from './state/storage';
@@ -32,6 +33,11 @@ export function App() {
     };
   }, []);
   useEffect(() => applySeason(season), [season]);
+
+  // Widgets de Android: textos en el idioma elegido y colores de cada estación
+  useEffect(() => {
+    if (isNative) Widgets.setConfig({ config: widgetConfig(t) });
+  }, [t]);
 
   const changeView = (v: View) => {
     setView(v);

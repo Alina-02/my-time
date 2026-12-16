@@ -99,5 +99,11 @@ export const ko: Messages = {
     importInvalid: '올바른 백업 파일이 아니에요.',
   },
 
+  widget: {
+    start: '시작', stop: '정지', today: '오늘', running: '진행 중',
+    tasksTitle: '오늘의 할 일', streaksTitle: '연속 기록', tasksRow: '할 일', todayLeft: '오늘 아직',
+    durM: '{m}분', durH: '{h}시간', durHM: '{h}시간 {m}분',
+  },
+
   saveError: '이 기기에 데이터를 저장하지 못했어요.',
 };
